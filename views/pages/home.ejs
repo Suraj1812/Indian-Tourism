@@ -1,0 +1,265 @@
+<%- include("../partials/head", { title }) %>
+<%- include("../partials/nav") %>
+
+<main>
+  <section class="hero-shell">
+    <div class="hero-copy">
+      <p class="section-kicker">10k+ source-backed places</p>
+      <h1>Search India like a serious travel database.</h1>
+      <p>
+        Fast place search, map preview, saved records, source links, validation, and
+        a scraper path that grows your own database over time.
+      </p>
+      <form id="heroSearchForm" class="hero-search" action="#search">
+        <i class="bi bi-search"></i>
+        <input id="heroSearchInput" type="search" placeholder="Search Taj Mahal, Goa, Ladakh, forts..." />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <div class="hero-metrics" aria-label="Database summary">
+      <div>
+        <span><%= shortNumber(stats.total) %></span>
+        <small>places</small>
+      </div>
+      <div>
+        <span><%= shortNumber(stats.withImages) %></span>
+        <small>with images</small>
+      </div>
+      <div>
+        <span><%= stats.categories %></span>
+        <small>categories</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-fluid px-3 px-lg-4 search-layout" id="search">
+    <aside class="filter-panel">
+      <div class="panel-title">
+        <p class="section-kicker">Filters</p>
+        <h2>Search</h2>
+      </div>
+      <form id="searchForm" novalidate>
+        <label class="form-label" for="queryInput">Place, state, category</label>
+        <input class="form-control" id="queryInput" name="q" type="search" placeholder="Jaipur, temple, beach..." />
+
+        <label class="form-label mt-3" for="categoryInput">Category</label>
+        <select class="form-select" id="categoryInput" name="category">
+          <option>All</option>
+          <% facets.categories.forEach((facet) => { %>
+            <option value="<%= facet.name %>"><%= facet.name %> (<%= facet.count %>)</option>
+          <% }) %>
+        </select>
+
+        <label class="form-label mt-3" for="stateInput">State or area</label>
+        <select class="form-select" id="stateInput" name="state">
+          <option>All</option>
+          <% facets.states.forEach((facet) => { %>
+            <option value="<%= facet.name %>"><%= facet.name %> (<%= facet.count %>)</option>
+          <% }) %>
+        </select>
+
+        <div class="form-check form-switch mt-3">
+          <input class="form-check-input" type="checkbox" role="switch" id="hasImageInput" name="hasImage" />
+          <label class="form-check-label" for="hasImageInput">Images only</label>
+        </div>
+
+        <label class="form-label mt-3" for="sortInput">Sort</label>
+        <select class="form-select" id="sortInput" name="sort">
+          <option value="relevance">Relevance</option>
+          <option value="score">Score</option>
+          <option value="name">Name</option>
+        </select>
+
+        <button class="btn btn-dark w-100 mt-4" type="submit">
+          <i class="bi bi-search"></i>
+          Search places
+        </button>
+      </form>
+    </aside>
+
+    <section class="results-panel">
+      <div class="results-toolbar">
+        <div>
+          <p class="section-kicker">Results</p>
+          <h2 id="resultsTitle">Top places</h2>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-outline-dark" type="button" data-bs-toggle="modal" data-bs-target="#savePlaceModal">
+            <i class="bi bi-plus-circle"></i>
+            Save
+          </button>
+          <button class="btn btn-outline-dark" type="button" data-bs-toggle="modal" data-bs-target="#scrapeModal">
+            <i class="bi bi-cloud-download"></i>
+            Scrape
+          </button>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-12 col-xl-7">
+          <div id="resultsGrid" class="result-grid" aria-live="polite"></div>
+          <div class="pagination-row">
+            <button class="btn btn-outline-dark" id="prevPage" type="button">Previous</button>
+            <span id="pageStatus"></span>
+            <button class="btn btn-outline-dark" id="nextPage" type="button">Next</button>
+          </div>
+        </div>
+        <div class="col-12 col-xl-5">
+          <div id="map" class="map-panel" aria-label="Search result map"></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="container-fluid px-3 px-lg-4 featured-section" id="featured">
+    <div class="section-header">
+      <div>
+        <p class="section-kicker">Featured</p>
+        <h2>Ready-made India starters</h2>
+      </div>
+    </div>
+    <div class="featured-grid">
+      <% featured.forEach((place) => { %>
+        <article class="featured-card">
+          <img src="<%= place.imageUrl %>" alt="<%= place.name %>" loading="lazy" />
+          <div>
+            <p class="place-tag"><%= place.category %> · <%= place.state %></p>
+            <h3><%= place.name %></h3>
+            <p><%= place.description %></p>
+            <button class="btn btn-sm btn-outline-dark quick-open" type="button" data-id="<%= place.id %>">
+              View details
+            </button>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="container-fluid px-3 px-lg-4 save-section" id="save">
+    <div class="simple-panel">
+      <p class="section-kicker">Own database</p>
+      <h2>Save new places without redeploying.</h2>
+      <p>
+        Manual entries and Wikipedia-sourced records are validated before being saved to
+        the custom database file. On Railway, point <code>DB_PATH</code> to a mounted volume.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-dark" type="button" data-bs-toggle="modal" data-bs-target="#savePlaceModal">
+          Save manually
+        </button>
+        <button class="btn btn-outline-dark" type="button" data-bs-toggle="modal" data-bs-target="#scrapeModal">
+          Scrape Wikipedia
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal fade" id="placeModal" tabindex="-1" aria-labelledby="placeModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content" id="placeModalContent"></div>
+  </div>
+</div>
+
+<div class="modal fade" id="savePlaceModal" tabindex="-1" aria-labelledby="savePlaceTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <form class="modal-content" id="savePlaceForm" novalidate>
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="savePlaceTitle">Save place</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="saveName">Name</label>
+            <input class="form-control" id="saveName" name="name" required maxlength="160" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="saveState">State or area</label>
+            <input class="form-control" id="saveState" name="state" required maxlength="120" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="saveCategory">Category</label>
+            <select class="form-select" id="saveCategory" name="category">
+              <% facets.categories.map((item) => item.name).forEach((category) => { %>
+                <option value="<%= category %>"><%= category %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="saveLatitude">Latitude</label>
+            <input class="form-control" id="saveLatitude" name="latitude" type="number" min="6" max="38" step="any" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="saveLongitude">Longitude</label>
+            <input class="form-control" id="saveLongitude" name="longitude" type="number" min="68" max="98" step="any" required />
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="saveDescription">Description</label>
+            <textarea class="form-control" id="saveDescription" name="description" rows="2" maxlength="600"></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="saveDetail">Detailed notes</label>
+            <textarea class="form-control" id="saveDetail" name="detail" rows="4" maxlength="3000"></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="saveImage">Image URL</label>
+            <input class="form-control" id="saveImage" name="imageUrl" type="url" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="saveSource">Source URL</label>
+            <input class="form-control" id="saveSource" name="sourceUrl" type="url" />
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="saveAdminKey">Admin key</label>
+            <input class="form-control" id="saveAdminKey" name="adminKey" type="password" autocomplete="off" />
+          </div>
+        </div>
+        <div class="form-status" id="saveStatus"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-dark">Save place</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="scrapeModal" tabindex="-1" aria-labelledby="scrapeTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="scrapeForm" novalidate>
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="scrapeTitle">Scrape Wikipedia summary</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label" for="scrapeTitleInput">Page title</label>
+        <input class="form-control" id="scrapeTitleInput" name="title" placeholder="Mysore Palace" required maxlength="180" />
+
+        <label class="form-label mt-3" for="scrapeStateInput">State or area</label>
+        <input class="form-control" id="scrapeStateInput" name="state" placeholder="Karnataka" maxlength="120" />
+
+        <label class="form-label mt-3" for="scrapeCategoryInput">Category</label>
+        <select class="form-select" id="scrapeCategoryInput" name="category">
+          <option>Place</option>
+          <% facets.categories.map((item) => item.name).forEach((category) => { %>
+            <option value="<%= category %>"><%= category %></option>
+          <% }) %>
+        </select>
+
+        <label class="form-label mt-3" for="scrapeAdminKey">Admin key</label>
+        <input class="form-control" id="scrapeAdminKey" name="adminKey" type="password" autocomplete="off" />
+        <div class="form-status" id="scrapeStatus"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-dark">Scrape and save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  window.APP_BOOTSTRAP = <%- JSON.stringify({ stats, featured }) %>;
+</script>
+<%- include("../partials/foot") %>

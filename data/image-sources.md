@@ -1,0 +1,8 @@
+- Taj Mahal: https://upload.wikimedia.org/wikipedia/commons/1/1d/Taj_Mahal_%28Edited%29.jpeg
+- Jaipur: https://upload.wikimedia.org/wikipedia/commons/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg
+- Kerala Backwaters: https://upload.wikimedia.org/wikipedia/commons/e/ee/House_Boat_DSW.jpg
+- Varanasi: https://commons.wikimedia.org/wiki/File:Ganga_Aarti_-_Varanasi.jpg
+- Pangong Tso: https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/ISS054-E-7809_-_View_of_Earth_%28cropped%29.jpg/3840px-ISS054-E-7809_-_View_of_Earth_%28cropped%29.jpg
+- Goa: https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/BeachFun.jpg/3840px-BeachFun.jpg
+- Hampi: https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg/3840px-Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg
+- Great Rann of Kutch: https://upload.wikimedia.org/wikipedia/commons/6/65/Gujarat_Gulfs.jpg

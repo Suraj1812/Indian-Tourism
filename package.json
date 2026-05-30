@@ -1,0 +1,32 @@
+{
+  "name": "indian-tourism",
+  "version": "1.0.0",
+  "description": "Railway-ready Indian tourism search app with a local place database and scraper pipeline.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed": "node scripts/seed-places.mjs",
+    "test": "vitest run",
+    "validate": "npm run test && node scripts/validate-data.mjs"
+  },
+  "dependencies": {
+    "compression": "^1.7.4",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "fflate": "^0.8.2",
+    "flexsearch": "^0.7.43",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0",
+    "vitest": "^2.1.8"
+  }
+}

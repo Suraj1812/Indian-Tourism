@@ -11,6 +11,7 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "seed": "node scripts/seed-places.mjs",
+    "enrich:images": "node scripts/enrich-images.mjs",
     "test": "vitest run",
     "validate": "npm run test && node scripts/validate-data.mjs"
   },

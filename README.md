@@ -18,6 +18,7 @@ Railway-ready Indian tourism search app with a local database, map search, sourc
 ```bash
 npm install
 npm run seed
+npm run enrich:images
 npm run validate
 npm start
 ```
@@ -52,6 +53,18 @@ If `ADMIN_API_KEY` is set, save/scrape API calls require the same value through 
 - `GET /api/places/:id`
 - `POST /api/places`
 - `POST /api/scrape/wikipedia`
+
+## Improve image coverage
+
+Cards always show a local smart fallback image first. For verified, source-backed
+photos, run:
+
+```bash
+IMAGE_ENRICH_LIMIT=200 npm run enrich:images
+```
+
+The app also enriches visible search cards on demand and caches successful
+Wikimedia/Wikipedia image results.
 
 ## Data sources
 

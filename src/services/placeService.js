@@ -1,8 +1,9 @@
 import { PlaceSearch } from "../search/placeSearch.js";
 
 export class PlaceService {
-  constructor(store) {
+  constructor(store, imageService = null) {
     this.store = store;
+    this.imageService = imageService;
     this.refreshIndex();
   }
 
@@ -11,7 +12,14 @@ export class PlaceService {
   }
 
   stats() {
-    return this.store.stats();
+    const stats = this.store.stats();
+    return {
+      ...stats,
+      visualCoverage: stats.total,
+      verifiedImages: this.store
+        .all()
+        .filter((place) => this.imageService?.displayFor(place).hasRealImage || place.imageUrl).length,
+    };
   }
 
   facets() {
@@ -30,8 +38,64 @@ export class PlaceService {
     return this.searchIndex.search(query);
   }
 
+  suggest({ q = "", limit = 8 }) {
+    const result = this.searchIndex.search({
+      q,
+      category: "All",
+      state: "All",
+      region: "All",
+      hasImage: false,
+      sort: q ? "relevance" : "score",
+      page: 1,
+      limit,
+    });
+    return result.results;
+  }
+
   find(id) {
     return this.store.find(id);
+  }
+
+  present(place) {
+    const image = this.imageService?.displayFor(place) || {
+      imageUrl: place.imageUrl,
+      imageSource: place.imageSource,
+      hasRealImage: Boolean(place.imageUrl),
+    };
+
+    return {
+      id: place.id,
+      slug: place.slug,
+      name: place.name,
+      state: place.state,
+      region: place.region,
+      category: place.category,
+      type: place.type,
+      description: place.description,
+      detail: place.detail,
+      latitude: place.latitude,
+      longitude: place.longitude,
+      bestSeason: place.bestSeason,
+      days: place.days,
+      budget: place.budget,
+      imageUrl: image.imageUrl,
+      sourceUrl: place.sourceUrl,
+      imageSource: image.imageSource || place.imageSource,
+      score: place.score,
+      hasRealImage: image.hasRealImage,
+    };
+  }
+
+  async enrichImage(id) {
+    const place = this.find(id);
+    if (!place) return null;
+    const image = await this.imageService?.enrich(place);
+    return {
+      ...this.present(place),
+      imageUrl: image?.imageUrl || this.present(place).imageUrl,
+      imageSource: image?.imageSource || this.present(place).imageSource,
+      hasRealImage: Boolean(image?.hasRealImage),
+    };
   }
 
   async create(input) {

@@ -1,6 +1,7 @@
 import { env } from "./config/env.js";
 import { PlaceStore } from "./data/placeStore.js";
 import { PlaceService } from "./services/placeService.js";
+import { ImageService } from "./services/imageService.js";
 import { createApp } from "./app.js";
 
 const store = await new PlaceStore({
@@ -9,7 +10,10 @@ const store = await new PlaceStore({
   customDataPath: env.customDataPath,
 }).load();
 
-const placeService = new PlaceService(store);
+const imageService = await new ImageService({
+  imageCachePath: env.imageCachePath,
+}).load();
+const placeService = new PlaceService(store, imageService);
 const app = createApp({
   placeService,
   adminApiKey: env.adminApiKey,

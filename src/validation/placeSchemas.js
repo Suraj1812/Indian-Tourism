@@ -84,6 +84,11 @@ export const searchQuerySchema = z.object({
   sort: z.enum(["relevance", "name", "score"]).optional().default("relevance"),
 });
 
+export const suggestQuerySchema = z.object({
+  q: z.string().trim().max(120).optional().default(""),
+  limit: z.coerce.number().int().min(1).max(20).optional().default(8),
+});
+
 export const wikipediaScrapeSchema = z.object({
   title: text(180),
   category: z.enum(CATEGORIES).optional().default("Place"),

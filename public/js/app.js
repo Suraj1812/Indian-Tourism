@@ -4,6 +4,7 @@ const state = {
   latest: null,
   map: null,
   markers: [],
+  suggestionAbort: null,
 };
 
 const byId = (id) => document.getElementById(id);
@@ -36,15 +37,17 @@ const getFormQuery = () => {
   };
 };
 
-const renderImage = (place) => {
-  if (!place.imageUrl) {
-    return `<div class="image-empty"><i class="bi bi-geo-alt"></i></div>`;
-  }
-  return `<img src="${escapeHtml(place.imageUrl)}" alt="${escapeHtml(place.name)}" loading="lazy" />`;
-};
+const renderImage = (place) => `
+  <div class="place-card-media">
+    <img src="${escapeHtml(place.imageUrl)}" alt="${escapeHtml(place.name)}" loading="lazy" />
+    <span class="photo-status ${place.hasRealImage ? "is-real" : ""}">
+      ${place.hasRealImage ? "verified" : "smart image"}
+    </span>
+  </div>
+`;
 
 const renderCard = (place) => `
-  <article class="place-card">
+  <article class="place-card" data-id="${escapeHtml(place.id)}" data-needs-image="${place.hasRealImage ? "false" : "true"}">
     ${renderImage(place)}
     <div class="place-card-body">
       <p class="place-tag">${escapeHtml(place.category)} · ${escapeHtml(place.state)}</p>
@@ -55,9 +58,16 @@ const renderCard = (place) => `
         <span>${Number(place.days || 2)} days</span>
         <span>${formatINR(place.budget || 0)}</span>
       </div>
-      <button class="btn btn-sm btn-dark open-place" type="button" data-id="${escapeHtml(place.id)}">
-        View
-      </button>
+      <div class="card-footer-actions">
+        <button class="btn btn-sm btn-dark open-place" type="button" data-id="${escapeHtml(place.id)}">
+          View
+        </button>
+        ${
+          place.hasRealImage
+            ? `<a class="btn btn-sm btn-outline-dark" href="${escapeHtml(place.sourceUrl)}" target="_blank" rel="noreferrer">Source</a>`
+            : `<button class="btn btn-sm btn-outline-dark enrich-image" type="button" data-id="${escapeHtml(place.id)}">Find photo</button>`
+        }
+      </div>
     </div>
   </article>
 `;
@@ -78,6 +88,7 @@ const renderResults = (payload) => {
   prev.disabled = payload.page <= 1;
   next.disabled = payload.page >= payload.pages;
   updateMap(payload.results);
+  enrichVisibleImages(payload.results);
 };
 
 const searchPlaces = async () => {
@@ -86,6 +97,41 @@ const searchPlaces = async () => {
   const response = await fetch(`/api/search?${params.toString()}`);
   if (!response.ok) throw new Error("Search failed");
   renderResults(await response.json());
+};
+
+const enrichImage = async (id) => {
+  const response = await fetch(`/api/places/${encodeURIComponent(id)}/enrich-image`, {
+    method: "POST",
+  });
+  if (!response.ok) return null;
+  return response.json();
+};
+
+const updateCardImage = (place) => {
+  if (!place?.hasRealImage) return;
+  const card = document.querySelector(`.place-card[data-id="${CSS.escape(place.id)}"]`);
+  if (!card) return;
+  const image = card.querySelector("img");
+  const status = card.querySelector(".photo-status");
+  const action = card.querySelector(".enrich-image");
+  if (image) image.src = place.imageUrl;
+  if (status) {
+    status.textContent = "verified";
+    status.classList.add("is-real");
+  }
+  if (action) {
+    action.outerHTML = `<a class="btn btn-sm btn-outline-dark" href="${escapeHtml(place.sourceUrl)}" target="_blank" rel="noreferrer">Source</a>`;
+  }
+  card.dataset.needsImage = "false";
+};
+
+const enrichVisibleImages = (places) => {
+  const missing = places.filter((place) => !place.hasRealImage).slice(0, 6);
+  for (const place of missing) {
+    enrichImage(place.id)
+      .then(updateCardImage)
+      .catch(() => {});
+  }
 };
 
 const initMap = () => {
@@ -128,7 +174,7 @@ const openPlace = async (id) => {
   modalContent.innerHTML = `
     <button type="button" class="btn-close modal-close-button" data-bs-dismiss="modal" aria-label="Close"></button>
     <div class="place-modal-layout">
-      ${renderImage(place)}
+      <img src="${escapeHtml(place.imageUrl)}" alt="${escapeHtml(place.name)}" />
       <div class="place-modal-copy">
         <p class="place-tag">${escapeHtml(place.category)} · ${escapeHtml(place.state)}</p>
         <h2 id="placeModalTitle">${escapeHtml(place.name)}</h2>
@@ -148,13 +194,72 @@ const openPlace = async (id) => {
           ${
             place.imageSource
               ? `<a class="btn btn-outline-dark" href="${escapeHtml(place.imageSource)}" target="_blank" rel="noreferrer">Image</a>`
-              : ""
+              : `<button class="btn btn-outline-dark enrich-modal-image" type="button" data-id="${escapeHtml(place.id)}">Find image</button>`
           }
         </div>
       </div>
     </div>
   `;
   bootstrap.Modal.getOrCreateInstance(byId("placeModal")).show();
+};
+
+const renderSuggestions = (box, results) => {
+  if (!results.length) {
+    box.classList.remove("is-open");
+    box.innerHTML = "";
+    return;
+  }
+  box.innerHTML = results
+    .map(
+      (place) => `
+        <button class="suggestion-item" type="button" data-value="${escapeHtml(place.name)}">
+          <img src="${escapeHtml(place.imageUrl)}" alt="" />
+          <span>
+            <strong>${escapeHtml(place.name)}</strong>
+            <small>${escapeHtml(place.category)} · ${escapeHtml(place.state)}</small>
+          </span>
+        </button>
+      `,
+    )
+    .join("");
+  box.classList.add("is-open");
+};
+
+const setupSuggestions = (input, box) => {
+  let timer;
+  const load = () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const q = input.value.trim();
+      if (state.suggestionAbort) state.suggestionAbort.abort();
+      state.suggestionAbort = new AbortController();
+      const params = new URLSearchParams({ q, limit: "8" });
+      try {
+        const response = await fetch(`/api/suggest?${params.toString()}`, {
+          signal: state.suggestionAbort.signal,
+        });
+        if (!response.ok) return;
+        const payload = await response.json();
+        renderSuggestions(box, payload.results);
+      } catch {
+        box.classList.remove("is-open");
+      }
+    }, 160);
+  };
+
+  input.addEventListener("input", load);
+  input.addEventListener("focus", load);
+  box.addEventListener("click", (event) => {
+    const item = event.target.closest(".suggestion-item");
+    if (!item) return;
+    input.value = item.dataset.value;
+    byId("queryInput").value = item.dataset.value;
+    byId("heroSearchInput").value = item.dataset.value;
+    box.classList.remove("is-open");
+    state.page = 1;
+    document.querySelector("#search").scrollIntoView({ behavior: "smooth" });
+    searchPlaces().catch(() => {});
+  });
 };
 
 const formToObject = (form) => Object.fromEntries(new FormData(form).entries());
@@ -189,6 +294,16 @@ const setupForms = () => {
     state.page = 1;
     document.querySelector("#search").scrollIntoView({ behavior: "smooth" });
     searchPlaces().catch(() => {});
+  });
+
+  document.querySelectorAll("[data-search]").forEach((button) => {
+    button.addEventListener("click", () => {
+      byId("queryInput").value = button.dataset.search;
+      byId("heroSearchInput").value = button.dataset.search;
+      state.page = 1;
+      document.querySelector("#search").scrollIntoView({ behavior: "smooth" });
+      searchPlaces().catch(() => {});
+    });
   });
 
   byId("searchForm").addEventListener("submit", (event) => {
@@ -229,6 +344,33 @@ const setupForms = () => {
   byId("resultsGrid").addEventListener("click", (event) => {
     const button = event.target.closest(".open-place");
     if (button) openPlace(button.dataset.id);
+    const imageButton = event.target.closest(".enrich-image");
+    if (imageButton) {
+      imageButton.textContent = "Finding...";
+      enrichImage(imageButton.dataset.id).then(updateCardImage).catch(() => {
+        imageButton.textContent = "Try again";
+      });
+    }
+  });
+
+  byId("placeModalContent").addEventListener("click", (event) => {
+    const button = event.target.closest(".enrich-modal-image");
+    if (!button) return;
+    button.textContent = "Finding...";
+    enrichImage(button.dataset.id)
+      .then((place) => {
+        if (!place?.hasRealImage) {
+          button.textContent = "No image found";
+          return;
+        }
+        const modalImage = byId("placeModalContent").querySelector(".place-modal-layout img");
+        if (modalImage) modalImage.src = place.imageUrl;
+        button.outerHTML = `<a class="btn btn-outline-dark" href="${escapeHtml(place.imageSource)}" target="_blank" rel="noreferrer">Image</a>`;
+        updateCardImage(place);
+      })
+      .catch(() => {
+        button.textContent = "Try again";
+      });
   });
 
   document.querySelectorAll(".quick-open").forEach((button) => {
@@ -278,6 +420,8 @@ const setupForms = () => {
 
 document.addEventListener("DOMContentLoaded", () => {
   setupForms();
+  setupSuggestions(byId("heroSearchInput"), byId("heroSuggestions"));
+  setupSuggestions(byId("queryInput"), byId("searchSuggestions"));
   initMap();
   searchPlaces().catch(() => {
     byId("resultsGrid").innerHTML = `<div class="simple-panel"><p>Search failed to load.</p></div>`;

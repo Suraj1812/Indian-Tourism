@@ -12,6 +12,9 @@ export const env = {
   adminApiKey: process.env.ADMIN_API_KEY || "",
   baseDataPath: path.join(rootDir, "data", "places.json"),
   featuredDataPath: path.join(rootDir, "data", "featured-places.json"),
+  imageCachePath:
+    process.env.IMAGE_CACHE_PATH ||
+    (railwayVolume ? path.join(railwayVolume, "tourism-image-cache.json") : path.join(rootDir, "data", "image-cache.json")),
   customDataPath:
     process.env.DB_PATH ||
     (railwayVolume

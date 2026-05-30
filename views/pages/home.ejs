@@ -4,17 +4,26 @@
 <main>
   <section class="hero-shell">
     <div class="hero-copy">
-      <p class="section-kicker">10k+ source-backed places</p>
-      <h1>Search India like a serious travel database.</h1>
+      <p class="section-kicker">India travel search</p>
+      <h1>Find a place, see it, save it.</h1>
       <p>
-        Fast place search, map preview, saved records, source links, validation, and
-        a scraper path that grows your own database over time.
+        A fast tourism database with source links, map preview, smart suggestions,
+        photo enrichment, and simple tools to save better records.
       </p>
       <form id="heroSearchForm" class="hero-search" action="#search">
         <i class="bi bi-search"></i>
-        <input id="heroSearchInput" type="search" placeholder="Search Taj Mahal, Goa, Ladakh, forts..." />
+        <div class="suggestion-wrap">
+          <input id="heroSearchInput" type="search" placeholder="Search Hawa Mahal, Goa, Ladakh..." autocomplete="off" />
+          <div id="heroSuggestions" class="suggestion-menu" role="listbox"></div>
+        </div>
         <button type="submit">Search</button>
       </form>
+      <div class="quick-chips" aria-label="Quick searches">
+        <button type="button" data-search="fort">Forts</button>
+        <button type="button" data-search="beach">Beaches</button>
+        <button type="button" data-search="temple">Temples</button>
+        <button type="button" data-search="waterfall">Waterfalls</button>
+      </div>
     </div>
     <div class="hero-metrics" aria-label="Database summary">
       <div>
@@ -22,66 +31,22 @@
         <small>places</small>
       </div>
       <div>
-        <span><%= shortNumber(stats.withImages) %></span>
-        <small>with images</small>
+        <span><%= shortNumber(stats.visualCoverage) %></span>
+        <small>visual cards</small>
       </div>
       <div>
-        <span><%= stats.categories %></span>
-        <small>categories</small>
+        <span><%= shortNumber(stats.verifiedImages) %></span>
+        <small>verified photos</small>
       </div>
     </div>
   </section>
 
   <section class="container-fluid px-3 px-lg-4 search-layout" id="search">
-    <aside class="filter-panel">
-      <div class="panel-title">
-        <p class="section-kicker">Filters</p>
-        <h2>Search</h2>
-      </div>
-      <form id="searchForm" novalidate>
-        <label class="form-label" for="queryInput">Place, state, category</label>
-        <input class="form-control" id="queryInput" name="q" type="search" placeholder="Jaipur, temple, beach..." />
-
-        <label class="form-label mt-3" for="categoryInput">Category</label>
-        <select class="form-select" id="categoryInput" name="category">
-          <option>All</option>
-          <% facets.categories.forEach((facet) => { %>
-            <option value="<%= facet.name %>"><%= facet.name %> (<%= facet.count %>)</option>
-          <% }) %>
-        </select>
-
-        <label class="form-label mt-3" for="stateInput">State or area</label>
-        <select class="form-select" id="stateInput" name="state">
-          <option>All</option>
-          <% facets.states.forEach((facet) => { %>
-            <option value="<%= facet.name %>"><%= facet.name %> (<%= facet.count %>)</option>
-          <% }) %>
-        </select>
-
-        <div class="form-check form-switch mt-3">
-          <input class="form-check-input" type="checkbox" role="switch" id="hasImageInput" name="hasImage" />
-          <label class="form-check-label" for="hasImageInput">Images only</label>
-        </div>
-
-        <label class="form-label mt-3" for="sortInput">Sort</label>
-        <select class="form-select" id="sortInput" name="sort">
-          <option value="relevance">Relevance</option>
-          <option value="score">Score</option>
-          <option value="name">Name</option>
-        </select>
-
-        <button class="btn btn-dark w-100 mt-4" type="submit">
-          <i class="bi bi-search"></i>
-          Search places
-        </button>
-      </form>
-    </aside>
-
     <section class="results-panel">
       <div class="results-toolbar">
         <div>
-          <p class="section-kicker">Results</p>
-          <h2 id="resultsTitle">Top places</h2>
+          <p class="section-kicker">Search</p>
+          <h2 id="resultsTitle">Explore places</h2>
         </div>
         <div class="toolbar-actions">
           <button class="btn btn-outline-dark" type="button" data-bs-toggle="modal" data-bs-target="#savePlaceModal">
@@ -95,8 +60,49 @@
         </div>
       </div>
 
+      <form id="searchForm" class="filter-strip" novalidate>
+        <div class="main-search-field">
+          <label class="form-label" for="queryInput">Search places</label>
+          <div class="suggestion-wrap">
+            <i class="bi bi-search"></i>
+            <input class="form-control" id="queryInput" name="q" type="search" placeholder="Search by place, state, type..." autocomplete="off" />
+            <div id="searchSuggestions" class="suggestion-menu" role="listbox"></div>
+          </div>
+        </div>
+        <div>
+          <label class="form-label" for="categoryInput">Category</label>
+          <select class="form-select" id="categoryInput" name="category">
+            <option>All</option>
+            <% facets.categories.forEach((facet) => { %>
+              <option value="<%= facet.name %>"><%= facet.name %> (<%= facet.count %>)</option>
+            <% }) %>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="stateInput">State</label>
+          <select class="form-select" id="stateInput" name="state">
+            <option>All</option>
+            <% facets.states.forEach((facet) => { %>
+              <option value="<%= facet.name %>"><%= facet.name %> (<%= facet.count %>)</option>
+            <% }) %>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="sortInput">Sort</label>
+          <select class="form-select" id="sortInput" name="sort">
+            <option value="relevance">Relevance</option>
+            <option value="score">Score</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+        <label class="photo-toggle" for="hasImageInput">
+          <input type="checkbox" role="switch" id="hasImageInput" name="hasImage" />
+          Verified photos
+        </label>
+      </form>
+
       <div class="row g-3">
-        <div class="col-12 col-xl-7">
+        <div class="col-12 col-xxl-8">
           <div id="resultsGrid" class="result-grid" aria-live="polite"></div>
           <div class="pagination-row">
             <button class="btn btn-outline-dark" id="prevPage" type="button">Previous</button>
@@ -104,7 +110,7 @@
             <button class="btn btn-outline-dark" id="nextPage" type="button">Next</button>
           </div>
         </div>
-        <div class="col-12 col-xl-5">
+        <div class="col-12 col-xxl-4">
           <div id="map" class="map-panel" aria-label="Search result map"></div>
         </div>
       </div>

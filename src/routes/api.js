@@ -1,29 +1,8 @@
 import { Router } from "express";
 import { ZodError } from "zod";
 import { requireAdminKey, asyncRoute } from "./middleware.js";
-import { searchQuerySchema, placeCreateSchema, wikipediaScrapeSchema } from "../validation/placeSchemas.js";
+import { searchQuerySchema, placeCreateSchema, suggestQuerySchema, wikipediaScrapeSchema } from "../validation/placeSchemas.js";
 import { fetchWikipediaPlace } from "../services/wikipediaService.js";
-
-const publicPlace = (place) => ({
-  id: place.id,
-  slug: place.slug,
-  name: place.name,
-  state: place.state,
-  region: place.region,
-  category: place.category,
-  type: place.type,
-  description: place.description,
-  detail: place.detail,
-  latitude: place.latitude,
-  longitude: place.longitude,
-  bestSeason: place.bestSeason,
-  days: place.days,
-  budget: place.budget,
-  imageUrl: place.imageUrl,
-  sourceUrl: place.sourceUrl,
-  imageSource: place.imageSource,
-  score: place.score,
-});
 
 export const createApiRouter = ({ placeService, adminApiKey }) => {
   const router = Router();
@@ -44,7 +23,17 @@ export const createApiRouter = ({ placeService, adminApiKey }) => {
       const result = placeService.search(query);
       response.json({
         ...result,
-        results: result.results.map(publicPlace),
+        results: result.results.map((place) => placeService.present(place)),
+      });
+    }),
+  );
+
+  router.get(
+    "/suggest",
+    asyncRoute(async (request, response) => {
+      const query = suggestQuerySchema.parse(request.query);
+      response.json({
+        results: placeService.suggest(query).map((place) => placeService.present(place)),
       });
     }),
   );
@@ -52,8 +41,17 @@ export const createApiRouter = ({ placeService, adminApiKey }) => {
   router.get("/places/:id", (request, response) => {
     const place = placeService.find(request.params.id);
     if (!place) return response.status(404).json({ error: "Place not found" });
-    return response.json(publicPlace(place));
+    return response.json(placeService.present(place));
   });
+
+  router.post(
+    "/places/:id/enrich-image",
+    asyncRoute(async (request, response) => {
+      const place = await placeService.enrichImage(request.params.id);
+      if (!place) return response.status(404).json({ error: "Place not found" });
+      return response.json(place);
+    }),
+  );
 
   router.post(
     "/places",
@@ -61,7 +59,7 @@ export const createApiRouter = ({ placeService, adminApiKey }) => {
     asyncRoute(async (request, response) => {
       const input = placeCreateSchema.parse(request.body);
       const place = await placeService.create(input);
-      response.status(201).json(publicPlace(place));
+      response.status(201).json(placeService.present(place));
     }),
   );
 
@@ -72,7 +70,7 @@ export const createApiRouter = ({ placeService, adminApiKey }) => {
       const input = wikipediaScrapeSchema.parse(request.body);
       const scraped = await fetchWikipediaPlace(input);
       const place = await placeService.create(scraped);
-      response.status(201).json(publicPlace(place));
+      response.status(201).json(placeService.present(place));
     }),
   );
 

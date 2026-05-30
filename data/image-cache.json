@@ -1,0 +1,193 @@
+{
+  "generatedAt": "2026-05-30T03:52:18.509Z",
+  "images": {
+    "geonames-7303256": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
+      "imageSource": "https://en.wikipedia.org/wiki/Hawa_Mahal",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hawa_Mahal",
+      "fetchedAt": "2026-05-30T03:48:54.783Z",
+      "query": "Hawa Mahal, Rajasthan, India"
+    },
+    "geonames-7303255": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Chandra_Mahal%2C_City_Palace%2C_Jaipur%2C_20191218_0951_9043.jpg",
+      "imageSource": "https://en.wikipedia.org/wiki/City_Palace%2C_Jaipur",
+      "sourceUrl": "https://en.wikipedia.org/wiki/City_Palace%2C_Jaipur",
+      "fetchedAt": "2026-05-30T03:48:54.795Z",
+      "query": "City Palace, Jaipur, Rajasthan, India"
+    },
+    "geonames-7303257": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg/3840px-20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg",
+      "imageSource": "https://en.wikipedia.org/wiki/Amber_Fort",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Amber_Fort",
+      "fetchedAt": "2026-05-30T03:48:54.831Z",
+      "query": "Amber Fort, Rajasthan, India"
+    },
+    "geonames-7576017": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Mattancherry_Palace_DSC_0899.JPG/3840px-Mattancherry_Palace_DSC_0899.JPG",
+      "imageSource": "https://en.wikipedia.org/wiki/Mattancherry_Palace",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mattancherry_Palace",
+      "fetchedAt": "2026-05-30T03:48:54.842Z",
+      "query": "Mattancherry Palace, Kerala, India"
+    },
+    "geonames-7303258": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg/3840px-Jaipur_03-2016_39_Jal_Mahal_-_Water_Palace.jpg",
+      "imageSource": "https://en.wikipedia.org/wiki/Jal_Mahal",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jal_Mahal",
+      "fetchedAt": "2026-05-30T03:48:55.313Z",
+      "query": "Jal Mahal, Rajasthan, India"
+    },
+    "geonames-1275339": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Mumbai_Bandra-Worli_Sea_Link.jpg",
+      "imageSource": "https://en.wikipedia.org/wiki/Mumbai",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mumbai",
+      "fetchedAt": "2026-05-30T03:48:57.967Z",
+      "query": "Mumbai, Maharashtra, India"
+    },
+    "geonames-10465140": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Kanch_Mahal_in_the_vicinity_of_Akbar%27s_Tomb.jpg/960px-Kanch_Mahal_in_the_vicinity_of_Akbar%27s_Tomb.jpg",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Kanch%20Mahal%20in%20the%20vicinity%20of%20Akbar's%20Tomb.jpg",
+      "fetchedAt": "2026-05-30T03:48:58.710Z",
+      "query": "Kanch Mahal, Uttar Pradesh, India"
+    },
+    "geonames-10713223": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Nurmahal_Sarai_Mughal_Heritage_Punjab_India.JPG/960px-Nurmahal_Sarai_Mughal_Heritage_Punjab_India.JPG",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Nurmahal%20Sarai%20Mughal%20Heritage%20Punjab%20India.JPG",
+      "fetchedAt": "2026-05-30T03:48:59.583Z",
+      "query": "Nurmahal Sarai, Punjab, India"
+    },
+    "geonames-7668031": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Monsoon_Palace.jpg",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Monsoon%20Palace.jpg",
+      "fetchedAt": "2026-05-30T03:48:59.065Z",
+      "query": "Monsoon Palace, Rajasthan, India"
+    },
+    "geonames-6619391": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/4._SAFDARJUNG%27S_TOMB_%28DELHI%2C_INDIA%29.jpg/960px-4._SAFDARJUNG%27S_TOMB_%28DELHI%2C_INDIA%29.jpg",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:4.%20SAFDARJUNG'S%20TOMB%20(DELHI%2C%20INDIA).jpg",
+      "fetchedAt": "2026-05-30T03:48:59.828Z",
+      "query": "Safdarjung's Tomb, Delhi, Delhi, India"
+    },
+    "geonames-6619418": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Ruins_of_Siri_Fort_wall%2C_New_Delhi%2C_India_-_20090517.jpg/960px-Ruins_of_Siri_Fort_wall%2C_New_Delhi%2C_India_-_20090517.jpg",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Ruins%20of%20Siri%20Fort%20wall%2C%20New%20Delhi%2C%20India%20-%2020090517.jpg",
+      "fetchedAt": "2026-05-30T03:48:59.449Z",
+      "query": "Siri Fort, Delhi, India"
+    },
+    "geonames-10612728": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Golden_Sofa_in_Amar_Mahal.jpg",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Golden%20Sofa%20in%20Amar%20Mahal.jpg",
+      "fetchedAt": "2026-05-30T03:49:00.292Z",
+      "query": "Amar Palace, Jammu and Kashmir, India"
+    },
+    "geonames-7626263": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Bangalore_Mysore_Maharaja_Palace.jpg",
+      "imageSource": "https://en.wikipedia.org/wiki/Bengaluru_Palace",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bengaluru_Palace",
+      "fetchedAt": "2026-05-30T03:49:52.521Z",
+      "query": "Bangalore Palace, Karnataka, India"
+    },
+    "geonames-7778767": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/Udaipur_City_Palace.jpg",
+      "imageSource": "https://en.wikipedia.org/wiki/City_Palace%2C_Udaipur",
+      "sourceUrl": "https://en.wikipedia.org/wiki/City_Palace%2C_Udaipur",
+      "fetchedAt": "2026-05-30T03:49:52.539Z",
+      "query": "City Palace, Udaipur, Rajasthan, India"
+    },
+    "geonames-7626299": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Bolgatty_Palace_Hotel_by_Augustus.jpg",
+      "imageSource": "https://en.wikipedia.org/wiki/Bolgatty_Palace",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bolgatty_Palace",
+      "fetchedAt": "2026-05-30T03:49:53.794Z",
+      "query": "Bolgatty Palace, Kerala, India"
+    },
+    "geonames-1273294": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Jama_Masjid_2011.jpg",
+      "imageSource": "https://en.wikipedia.org/wiki/Delhi",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Delhi",
+      "fetchedAt": "2026-05-30T03:50:51.915Z",
+      "query": "Delhi, Delhi, India"
+    },
+    "geonames-1275004": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Kolkata_maidan.jpg",
+      "imageSource": "https://en.wikipedia.org/wiki/Kolkata",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kolkata",
+      "fetchedAt": "2026-05-30T03:51:01.951Z",
+      "query": "Kolkata, West Bengal, India"
+    },
+    "geonames-10612766": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/The_palace_of_Maharaja_Gulab_Singh%2C_on_the_banks_of_Chenab%2C_Jammu%2C_mid_19th_century.jpg",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:The%20palace%20of%20Maharaja%20Gulab%20Singh%2C%20on%20the%20banks%20of%20Chenab%2C%20Jammu%2C%20mid%2019th%20century.jpg",
+      "fetchedAt": "2026-05-30T03:51:04.681Z",
+      "query": "Maharajas Palace, Jammu and Kashmir, India"
+    },
+    "geonames-10440516": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/An_inner_chamber%2C_Mehrangarh_Fort_Palace.jpg/960px-An_inner_chamber%2C_Mehrangarh_Fort_Palace.jpg",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:An%20inner%20chamber%2C%20Mehrangarh%20Fort%20Palace.jpg",
+      "fetchedAt": "2026-05-30T03:51:09.962Z",
+      "query": "Moti Mahal, Rajasthan, India"
+    },
+    "geonames-10695119": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Moti_Mahal_boating_club_in_Gwalior%2CMadhya_Pradesh%28India%29._01.jpg/960px-Moti_Mahal_boating_club_in_Gwalior%2CMadhya_Pradesh%28India%29._01.jpg",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Moti%20Mahal%20boating%20club%20in%20Gwalior%2CMadhya%20Pradesh(India).%2001.jpg",
+      "fetchedAt": "2026-05-30T03:51:12.386Z",
+      "query": "Moti Mahal, Madhya Pradesh, India"
+    },
+    "geonames-7284522": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/960px-Mysore_Palace_Morning.jpg",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Mysore%20Palace%20Morning.jpg",
+      "fetchedAt": "2026-05-30T03:51:16.334Z",
+      "query": "Mysore Palace, Karnataka, India"
+    },
+    "geonames-1463459": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Life_and_travel_in_India-_being_recollections_of_a_journey_before_the_days_of_railroads_%28IA_lifetravelinindi00leonrich%29.pdf/page1-500px-Life_and_travel_in_India-_being_recollections_of_a_journey_before_the_days_of_railroads_%28IA_lifetravelinindi00leonrich%29.pdf.jpg",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Life%20and%20travel%20in%20India-%20being%20recollections%20of%20a%20journey%20before%20the%20days%20of%20railroads%20(IA%20lifetravelinindi00leonrich).pdf",
+      "fetchedAt": "2026-05-30T03:51:18.380Z",
+      "query": "Nawab's Palace, Maharashtra, India"
+    },
+    "geonames-10175013": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Behar_Herald_30-05-2018.pdf/page1-960px-Behar_Herald_30-05-2018.pdf.jpg",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Behar%20Herald%2030-05-2018.pdf",
+      "fetchedAt": "2026-05-30T03:51:20.784Z",
+      "query": "Nikhil Palace, Tamil Nadu, India"
+    },
+    "geonames-1264527": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Chennai_Central.jpg",
+      "imageSource": "https://en.wikipedia.org/wiki/Chennai",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Chennai",
+      "fetchedAt": "2026-05-30T03:51:44.143Z",
+      "query": "Chennai, Tamil Nadu, India"
+    },
+    "geonames-1269515": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
+      "imageSource": "https://en.wikipedia.org/wiki/Jaipur",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jaipur",
+      "fetchedAt": "2026-05-30T03:51:45.982Z",
+      "query": "Jaipur, Rajasthan, India"
+    },
+    "geonames-1275841": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Deewali_New_market.jpg/3840px-Deewali_New_market.jpg",
+      "imageSource": "https://en.wikipedia.org/wiki/Bhopal",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bhopal",
+      "fetchedAt": "2026-05-30T03:51:56.886Z",
+      "query": "Bhopal, Madhya Pradesh, India"
+    },
+    "geonames-10672497": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Lord_Cornwallis_Tomb.jpg/960px-Lord_Cornwallis_Tomb.jpg",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Lord%20Cornwallis%20Tomb.jpg",
+      "fetchedAt": "2026-05-30T03:52:05.094Z",
+      "query": "Lord Cornwallis' Tomb, Uttar Pradesh, India"
+    },
+    "geonames-10524264": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Tomb_of_Sultan_Quli_Qutb_Shah_01.jpg/960px-Tomb_of_Sultan_Quli_Qutb_Shah_01.jpg",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Tomb%20of%20Sultan%20Quli%20Qutb%20Shah%2001.jpg",
+      "fetchedAt": "2026-05-30T03:52:14.423Z",
+      "query": "Qutb Shahi Tombs, Telangana, India"
+    },
+    "geonames-10440665": {
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Tomb_of_Salim_Chisti.jpg/960px-Tomb_of_Salim_Chisti.jpg",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Tomb%20of%20Salim%20Chisti.jpg",
+      "fetchedAt": "2026-05-30T03:52:18.509Z",
+      "query": "Salim Chisti's Tomb, Uttar Pradesh, India"
+    }
+  }
+}

@@ -65,4 +65,19 @@ describe("PlaceSearch", () => {
     });
     expect(result.results.map((place) => place.slug)).toEqual(["taj-mahal"]);
   });
+
+  it("allows cached image predicates for image availability", () => {
+    const search = new PlaceSearch(places);
+    const result = search.search({
+      q: "",
+      category: "All",
+      state: "All",
+      region: "All",
+      hasImage: (place) => place.slug === "goa",
+      page: 1,
+      limit: 10,
+    });
+
+    expect(result.results.map((place) => place.slug)).toEqual(["goa"]);
+  });
 });

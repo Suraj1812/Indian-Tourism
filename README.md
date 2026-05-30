@@ -56,7 +56,7 @@ If `ADMIN_API_KEY` is set, save/scrape API calls require the same value through 
 
 ## Improve image coverage
 
-Cards always show a local smart fallback image first. For verified, source-backed
+Cards always show a local fallback image first. For verified, sourced
 photos, run:
 
 ```bash

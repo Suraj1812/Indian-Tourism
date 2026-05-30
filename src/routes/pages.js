@@ -12,7 +12,6 @@ export const createPageRouter = ({ placeService }) => {
         title: "India Tourism",
         stats: placeService.stats(),
         facets: placeService.facets(),
-        featured: placeService.featured(8),
         formatINR,
         shortNumber,
       });

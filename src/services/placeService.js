@@ -35,7 +35,13 @@ export class PlaceService {
   }
 
   search(query) {
-    return this.searchIndex.search(query);
+    const hasImage = query.hasImage
+      ? (place) => this.imageService?.displayFor(place).hasRealImage || Boolean(place.imageUrl)
+      : false;
+    return this.searchIndex.search({
+      ...query,
+      hasImage,
+    });
   }
 
   suggest({ q = "", limit = 8 }) {
@@ -79,7 +85,7 @@ export class PlaceService {
       days: place.days,
       budget: place.budget,
       imageUrl: image.imageUrl,
-      sourceUrl: place.sourceUrl,
+      sourceUrl: place.sourceUrl || image.sourceUrl || image.imageSource,
       imageSource: image.imageSource || place.imageSource,
       score: place.score,
       hasRealImage: image.hasRealImage,

@@ -41,7 +41,7 @@ const renderImage = (place) => `
   <div class="place-card-media">
     <img src="${escapeHtml(place.imageUrl)}" alt="${escapeHtml(place.name)}" loading="lazy" />
     <span class="photo-status ${place.hasRealImage ? "is-real" : ""}">
-      ${place.hasRealImage ? "verified" : "smart image"}
+      ${place.hasRealImage ? "real photo" : "finding photo"}
     </span>
   </div>
 `;
@@ -120,7 +120,10 @@ const updateCardImage = (place) => {
     status.classList.add("is-real");
   }
   if (action) {
-    action.outerHTML = `<a class="btn btn-sm btn-outline-dark" href="${escapeHtml(place.sourceUrl)}" target="_blank" rel="noreferrer">Source</a>`;
+    const source = place.imageSource || place.sourceUrl;
+    action.outerHTML = source
+      ? `<a class="btn btn-sm btn-outline-dark" href="${escapeHtml(source)}" target="_blank" rel="noreferrer">Image</a>`
+      : "";
   }
   card.dataset.needsImage = "false";
 };

@@ -27,6 +27,12 @@ const flattenSearchResults = (results) => {
   return ids;
 };
 
+const matchesImageFilter = (place, hasImage) => {
+  if (!hasImage) return true;
+  if (typeof hasImage === "function") return hasImage(place);
+  return Boolean(place.imageUrl);
+};
+
 export class PlaceSearch {
   constructor(places) {
     this.places = places;
@@ -60,14 +66,14 @@ export class PlaceSearch {
       .filter((place) => category === "All" || place.category === category)
       .filter((place) => state === "All" || place.state === state)
       .filter((place) => region === "All" || place.region === region)
-      .filter((place) => !hasImage || Boolean(place.imageUrl));
+      .filter((place) => matchesImageFilter(place, hasImage));
 
     if (!cleanQuery) {
       results = this.places
         .filter((place) => category === "All" || place.category === category)
         .filter((place) => state === "All" || place.state === state)
         .filter((place) => region === "All" || place.region === region)
-        .filter((place) => !hasImage || Boolean(place.imageUrl));
+        .filter((place) => matchesImageFilter(place, hasImage));
     }
 
     if (sort === "name") {

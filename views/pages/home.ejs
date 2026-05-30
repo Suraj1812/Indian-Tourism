@@ -2,70 +2,130 @@
 <%- include("../partials/nav") %>
 
 <main>
-  <section class="hero-shell">
-    <div class="hero-copy">
-      <p class="section-kicker">India travel search</p>
-      <h1>Find a place, see it, save it.</h1>
-      <p>
-        A fast tourism database with source links, map preview, smart suggestions,
-        photo enrichment, and simple tools to save better records.
+  <section class="hero-shell" aria-labelledby="heroTitle">
+    <div class="hero-content">
+      <p class="section-kicker">India tourism</p>
+      <h1 id="heroTitle">Find places in India.</h1>
+      <p class="hero-lede">
+        Search destinations, filter by state or category, view results on a map,
+        and open useful source links.
       </p>
-      <form id="heroSearchForm" class="hero-search" action="#search">
-        <i class="bi bi-search"></i>
+
+      <form id="heroSearchForm" class="hero-search" action="#search" role="search">
+        <i class="bi bi-search" aria-hidden="true"></i>
         <div class="suggestion-wrap">
-          <input id="heroSearchInput" type="search" placeholder="Search Hawa Mahal, Goa, Ladakh..." autocomplete="off" />
+          <label class="visually-hidden" for="heroSearchInput">Search India tourism places</label>
+          <input
+            id="heroSearchInput"
+            type="search"
+            placeholder="Search Hawa Mahal, Goa, Ladakh..."
+            autocomplete="off"
+          />
           <div id="heroSuggestions" class="suggestion-menu" role="listbox"></div>
         </div>
         <button type="submit">Search</button>
       </form>
-      <div class="quick-chips" aria-label="Quick searches">
-        <button type="button" data-search="fort">Forts</button>
-        <button type="button" data-search="beach">Beaches</button>
-        <button type="button" data-search="temple">Temples</button>
-        <button type="button" data-search="waterfall">Waterfalls</button>
+
+      <div class="quick-chips" aria-label="Popular quick searches">
+        <button type="button" data-search="fort">
+          <i class="bi bi-bank" aria-hidden="true"></i>
+          Forts
+        </button>
+        <button type="button" data-search="beach">
+          <i class="bi bi-water" aria-hidden="true"></i>
+          Beaches
+        </button>
+        <button type="button" data-search="temple">
+          <i class="bi bi-brightness-high" aria-hidden="true"></i>
+          Temples
+        </button>
+        <button type="button" data-search="waterfall">
+          <i class="bi bi-droplet-half" aria-hidden="true"></i>
+          Waterfalls
+        </button>
       </div>
     </div>
-    <div class="hero-metrics" aria-label="Database summary">
-      <div>
-        <span><%= shortNumber(stats.total) %></span>
-        <small>places</small>
+
+    <aside class="hero-card" aria-label="Database highlights">
+      <div class="hero-card-top">
+        <span class="hero-card-icon">
+          <i class="bi bi-compass" aria-hidden="true"></i>
+        </span>
+        <p>Database overview</p>
       </div>
-      <div>
-        <span><%= shortNumber(stats.visualCoverage) %></span>
-        <small>visual cards</small>
+      <div class="hero-stat-grid">
+        <div>
+          <strong><%= shortNumber(stats.total) %></strong>
+          <span>places</span>
+        </div>
+        <div>
+          <strong><%= shortNumber(stats.visualCoverage) %></strong>
+          <span>visual cards</span>
+        </div>
+        <div>
+          <strong><%= shortNumber(stats.verifiedImages) %></strong>
+          <span>verified photos</span>
+        </div>
       </div>
-      <div>
-        <span><%= shortNumber(stats.verifiedImages) %></span>
-        <small>verified photos</small>
+      <div class="hero-card-note">
+        <i class="bi bi-lightning-charge" aria-hidden="true"></i>
+        Search results include map pins, image lookup, and source links.
       </div>
+    </aside>
+  </section>
+
+  <section class="trust-strip" aria-label="Platform features">
+    <div>
+      <i class="bi bi-search-heart" aria-hidden="true"></i>
+      <span>Typeahead search</span>
+    </div>
+    <div>
+      <i class="bi bi-map" aria-hidden="true"></i>
+      <span>Interactive map preview</span>
+    </div>
+    <div>
+      <i class="bi bi-image" aria-hidden="true"></i>
+      <span>Image lookup</span>
+    </div>
+    <div>
+      <i class="bi bi-check2-circle" aria-hidden="true"></i>
+      <span>Validated saved records</span>
     </div>
   </section>
 
-  <section class="container-fluid px-3 px-lg-4 search-layout" id="search">
+  <section class="app-shell" id="search" aria-labelledby="resultsTitle">
     <section class="results-panel">
       <div class="results-toolbar">
         <div>
-          <p class="section-kicker">Search</p>
-          <h2 id="resultsTitle">Explore places</h2>
+          <p class="section-kicker">Explore</p>
+          <h2 id="resultsTitle">Search India</h2>
+          <p class="toolbar-copy">Filter places, check details, use the map, and open source links.</p>
         </div>
         <div class="toolbar-actions">
           <button class="btn btn-outline-dark" type="button" data-bs-toggle="modal" data-bs-target="#savePlaceModal">
-            <i class="bi bi-plus-circle"></i>
-            Save
+            <i class="bi bi-plus-circle" aria-hidden="true"></i>
+            Save place
           </button>
-          <button class="btn btn-outline-dark" type="button" data-bs-toggle="modal" data-bs-target="#scrapeModal">
-            <i class="bi bi-cloud-download"></i>
+          <button class="btn btn-dark" type="button" data-bs-toggle="modal" data-bs-target="#scrapeModal">
+            <i class="bi bi-cloud-download" aria-hidden="true"></i>
             Scrape
           </button>
         </div>
       </div>
 
-      <form id="searchForm" class="filter-strip" novalidate>
+      <form id="searchForm" class="filter-strip" novalidate role="search">
         <div class="main-search-field">
           <label class="form-label" for="queryInput">Search places</label>
           <div class="suggestion-wrap">
-            <i class="bi bi-search"></i>
-            <input class="form-control" id="queryInput" name="q" type="search" placeholder="Search by place, state, type..." autocomplete="off" />
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input
+              class="form-control"
+              id="queryInput"
+              name="q"
+              type="search"
+              placeholder="Search by place, state, type..."
+              autocomplete="off"
+            />
             <div id="searchSuggestions" class="suggestion-menu" role="listbox"></div>
           </div>
         </div>
@@ -97,67 +157,37 @@
         </div>
         <label class="photo-toggle" for="hasImageInput">
           <input type="checkbox" role="switch" id="hasImageInput" name="hasImage" />
-          Verified photos
+          <span>Verified photos</span>
         </label>
       </form>
 
-      <div class="row g-3">
-        <div class="col-12 col-xxl-8">
+      <div class="explorer-grid">
+        <div class="results-column">
           <div id="resultsGrid" class="result-grid" aria-live="polite"></div>
-          <div class="pagination-row">
-            <button class="btn btn-outline-dark" id="prevPage" type="button">Previous</button>
+          <div class="pagination-row" aria-label="Search pagination">
+            <button class="btn btn-outline-dark" id="prevPage" type="button">
+              <i class="bi bi-chevron-left" aria-hidden="true"></i>
+              Previous
+            </button>
             <span id="pageStatus"></span>
-            <button class="btn btn-outline-dark" id="nextPage" type="button">Next</button>
-          </div>
-        </div>
-        <div class="col-12 col-xxl-4">
-          <div id="map" class="map-panel" aria-label="Search result map"></div>
-        </div>
-      </div>
-    </section>
-  </section>
-
-  <section class="container-fluid px-3 px-lg-4 featured-section" id="featured">
-    <div class="section-header">
-      <div>
-        <p class="section-kicker">Featured</p>
-        <h2>Ready-made India starters</h2>
-      </div>
-    </div>
-    <div class="featured-grid">
-      <% featured.forEach((place) => { %>
-        <article class="featured-card">
-          <img src="<%= place.imageUrl %>" alt="<%= place.name %>" loading="lazy" />
-          <div>
-            <p class="place-tag"><%= place.category %> · <%= place.state %></p>
-            <h3><%= place.name %></h3>
-            <p><%= place.description %></p>
-            <button class="btn btn-sm btn-outline-dark quick-open" type="button" data-id="<%= place.id %>">
-              View details
+            <button class="btn btn-outline-dark" id="nextPage" type="button">
+              Next
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
             </button>
           </div>
-        </article>
-      <% }) %>
-    </div>
-  </section>
-
-  <section class="container-fluid px-3 px-lg-4 save-section" id="save">
-    <div class="simple-panel">
-      <p class="section-kicker">Own database</p>
-      <h2>Save new places without redeploying.</h2>
-      <p>
-        Manual entries and Wikipedia-sourced records are validated before being saved to
-        the custom database file. On Railway, point <code>DB_PATH</code> to a mounted volume.
-      </p>
-      <div class="d-flex flex-wrap gap-2">
-        <button class="btn btn-dark" type="button" data-bs-toggle="modal" data-bs-target="#savePlaceModal">
-          Save manually
-        </button>
-        <button class="btn btn-outline-dark" type="button" data-bs-toggle="modal" data-bs-target="#scrapeModal">
-          Scrape Wikipedia
-        </button>
+        </div>
+        <aside class="map-column" aria-label="Map preview">
+          <div class="map-header">
+            <div>
+              <p class="section-kicker">Map</p>
+              <h3>Result preview</h3>
+            </div>
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+          </div>
+          <div id="map" class="map-panel" aria-label="Search result map"></div>
+        </aside>
       </div>
-    </div>
+    </section>
   </section>
 </main>
 
@@ -169,9 +199,12 @@
 
 <div class="modal fade" id="savePlaceModal" tabindex="-1" aria-labelledby="savePlaceTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-lg">
-    <form class="modal-content" id="savePlaceForm" novalidate>
+    <form class="modal-content app-modal" id="savePlaceForm" novalidate>
       <div class="modal-header">
-        <h2 class="modal-title fs-5" id="savePlaceTitle">Save place</h2>
+        <div>
+          <p class="section-kicker">Save</p>
+          <h2 class="modal-title fs-5" id="savePlaceTitle">Add a tourism place</h2>
+        </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
@@ -221,7 +254,7 @@
             <input class="form-control" id="saveAdminKey" name="adminKey" type="password" autocomplete="off" />
           </div>
         </div>
-        <div class="form-status" id="saveStatus"></div>
+        <div class="form-status" id="saveStatus" aria-live="polite"></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
@@ -233,9 +266,12 @@
 
 <div class="modal fade" id="scrapeModal" tabindex="-1" aria-labelledby="scrapeTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <form class="modal-content" id="scrapeForm" novalidate>
+    <form class="modal-content app-modal" id="scrapeForm" novalidate>
       <div class="modal-header">
-        <h2 class="modal-title fs-5" id="scrapeTitle">Scrape Wikipedia summary</h2>
+        <div>
+          <p class="section-kicker">Scrape</p>
+          <h2 class="modal-title fs-5" id="scrapeTitle">Import a Wikipedia summary</h2>
+        </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
@@ -255,7 +291,7 @@
 
         <label class="form-label mt-3" for="scrapeAdminKey">Admin key</label>
         <input class="form-control" id="scrapeAdminKey" name="adminKey" type="password" autocomplete="off" />
-        <div class="form-status" id="scrapeStatus"></div>
+        <div class="form-status" id="scrapeStatus" aria-live="polite"></div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
@@ -266,6 +302,6 @@
 </div>
 
 <script>
-  window.APP_BOOTSTRAP = <%- JSON.stringify({ stats, featured }) %>;
+  window.APP_BOOTSTRAP = <%- JSON.stringify({ stats }) %>;
 </script>
 <%- include("../partials/foot") %>

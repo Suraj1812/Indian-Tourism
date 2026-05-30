@@ -513,7 +513,10 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  align-self: center;
+  justify-self: center;
   gap: 7px;
+  max-height: 50px;
 }
 
 .filter-strip {
